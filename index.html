@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Shuaa</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div id="background">
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="nebula"></div>
+    <div id="moon"></div>
+</div>
+
+<!-- FLOATING ELEMENTS LAYER -->
+<div id="floatLayer"></div>
+
+<!-- INTRO -->
+<section id="intro">
+    <div id="introHeart">❤</div>
+    <div id="introBar"><div id="introBarFill"></div></div>
+
+    <div id="intro-content">
+
+        <div class="scene active" id="scene1">
+            <span class="pulse-heart">❤</span>
+            <p>Preparing your surprise...</p>
+        </div>
+
+        <div class="scene" id="scene2">
+            <p class="scene-line">This page was made<br>with love.</p>
+        </div>
+
+        <div class="scene" id="scene3">
+            <p class="scene-line">For</p>
+        </div>
+
+        <div class="scene" id="scene4">
+            <p class="scene-name">Shuaa</p>
+        </div>
+
+        <div class="scene" id="scene5">
+            <p class="scene-line">Happy Birthday</p>
+        </div>
+
+        <button id="giftBtn">Open Your Gift</button>
+
+    </div>
+</section>
+
+<!-- MAIN EXPERIENCE (hidden until gift opened) -->
+<main id="experience">
+
+    <!-- HERO -->
+    <section id="hero" class="reveal-section">
+        <div class="heroFrame">
+            <img src="assets/images/profile.jpg" id="heroImage" alt="Shuaa">
+            <div class="heroGlow"></div>
+        </div>
+
+        <h1>Happy Birthday</h1>
+        <h2>Shuaa</h2>
+        <p>You deserve every beautiful thing.</p>
+        <div class="heroHeart">❤</div>
+
+        <div class="scrollCue">
+            <span>scroll</span>
+            <div class="scrollLine"></div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="reveal-section">
+        <div class="sectionLabel">A little scrapbook</div>
+        <h2 class="sectionTitle">Moments worth keeping</h2>
+
+        <div class="scrapbook">
+            <div class="polaroid" data-tilt="-6" data-img="assets/images/gallery1.jpg">
+                <div class="polaroidPhoto ph1"></div>
+                <span class="pin">📌</span>
+                <p>Our first hello</p>
+            </div>
+            <div class="polaroid" data-tilt="4" data-img="assets/images/gallery2.jpg">
+                <div class="polaroidPhoto ph2"></div>
+                <span class="pin">🌸</span>
+                <p>That laugh</p>
+            </div>
+            <div class="polaroid" data-tilt="-3" data-img="assets/images/gallery3.jpg">
+                <div class="polaroidPhoto ph3"></div>
+                <span class="pin">📎</span>
+                <p>Golden hour</p>
+            </div>
+            <div class="polaroid" data-tilt="7" data-img="assets/images/gallery4.jpg">
+                <div class="polaroidPhoto ph4"></div>
+                <span class="pin">❤</span>
+                <p>Silly faces</p>
+            </div>
+            <div class="polaroid" data-tilt="-5" data-img="assets/images/gallery5.jpg">
+                <div class="polaroidPhoto ph5"></div>
+                <span class="pin">✨</span>
+                <p>Just us</p>
+            </div>
+            <div class="polaroid" data-tilt="3" data-img="assets/images/gallery6.jpg">
+                <div class="polaroidPhoto ph6"></div>
+                <span class="pin">🦋</span>
+                <p>Today</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox">
+        <button id="lightboxClose">✕</button>
+        <button id="lightboxPrev">‹</button>
+        <div id="lightboxImage"></div>
+        <button id="lightboxNext">›</button>
+    </div>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="reveal-section">
+        <div class="sectionLabel">Our story so far</div>
+        <h2 class="sectionTitle">Every step led here</h2>
+
+        <div class="timelineTrack">
+            <div class="timelineLine"></div>
+
+            <div class="timelineItem">
+                <div class="timelineDot">🌸</div>
+                <div class="timelineCard">
+                    <h3>We first met</h3>
+                    <p>A small moment that turned into something I never expected.</p>
+                </div>
+            </div>
+
+            <div class="timelineItem">
+                <div class="timelineDot">💬</div>
+                <div class="timelineCard">
+                    <h3>Our first conversation</h3>
+                    <p>Hours felt like minutes, and I knew I wanted more of them.</p>
+                </div>
+            </div>
+
+            <div class="timelineItem">
+                <div class="timelineDot">✨</div>
+                <div class="timelineCard">
+                    <h3>Every day since</h3>
+                    <p>Small moments, inside jokes, and a friendship worth celebrating.</p>
+                </div>
+            </div>
+
+            <div class="timelineItem">
+                <div class="timelineDot">🎂</div>
+                <div class="timelineCard">
+                    <h3>Today, it's your day</h3>
+                    <p>And I wanted to make sure you felt just how special you are.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LETTER -->
+    <section id="letterSection" class="reveal-section">
+        <div class="sectionLabel">One more thing</div>
+        <h2 class="sectionTitle">A letter, just for you</h2>
+
+        <div id="envelopeWrap">
+            <div id="envelope">
+                <div class="envBack"></div>
+                <div class="envLetter">
+                    <p id="letterText"></p>
+                    <span id="letterSign">— Yori</span>
+                </div>
+                <div class="envFlap"></div>
+                <div class="envFront"></div>
+                <div class="envSeal">❤</div>
+            </div>
+            <p id="envelopeHint">tap to open</p>
+        </div>
+    </section>
+
+    <!-- ENDING -->
+    <section id="ending" class="reveal-section">
+        <div class="endingHeart" id="easterHeart">❤</div>
+        <p class="endingSmall">Thank you</p>
+        <h2 class="endingBig">for existing.</h2>
+
+        <div class="endingDivider"></div>
+
+        <p class="endingSmall">Happy Birthday</p>
+        <h2 class="endingBig">Shuaa</h2>
+
+        <div class="madeWith">
+            <span>Made with ❤ by</span>
+            <strong>Yori</strong>
+        </div>
+
+        <p class="finalLine">See you on another beautiful day.</p>
+    </section>
+
+</main>
+
+<!-- EASTER EGG MODAL -->
+<div id="easterModal">
+    <div class="easterCard">
+        <p class="easterEyebrow">One more thing...</p>
+        <p class="easterText">You are<br><span>my favorite person.</span></p>
+        <div class="easterHeart">❤</div>
+        <button id="easterClose">close</button>
+    </div>
+</div>
+
+<!-- MUSIC PLAYER -->
+<div id="musicPlayer">
+    <div class="coverWrapper">
+        <img src="assets/images/cover.jpg" id="albumCover" alt="Blue - Yung Kai">
+    </div>
+
+    <div class="musicInfo">
+        <div class="songTitle">Blue</div>
+        <div class="artist">Yung Kai</div>
+
+        <div class="progressContainer">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="visualizer">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <button id="playBtn">▶</button>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="assets/music/lagu.mp3" type="audio/mp3">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
